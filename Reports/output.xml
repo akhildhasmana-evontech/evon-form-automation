@@ -1,0 +1,1698 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.4.1 (Python 3.13.7 on win32)" generated="2026-03-03T22:22:32.624615" rpa="false" schemaversion="5">
+<suite id="s1" name="Fill-Form" source="C:\Evon-test-form\Resources\Fill-Form.Robot">
+<test id="s1-t1" name="Fill form with data from CSV" line="12">
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-03-03T22:22:32.834343" level="INFO">[{'name': 'Akhil Dhasmana', 'street': '23 Rajpur Road', 'city': 'Dehradun', 'state': 'Uttarakhand', 'zip': '248001', 'country': 'India', 'phone': '9876543210'}, {'name': 'Priya Verma', 'street': '45 Connaught Place', 'city': 'New Delhi', 'state': 'Delhi', 'zip': '110001', 'country': 'India', 'phone': '9123456789'}, {'name': 'Rohan Mehta', 'street': '88 Andheri East', 'city': 'Mumbai', 'state': 'Maharashtra', 'zip': '400069', 'country': 'India', 'phone': '9988776655'}, {'name': 'Ananya Joshi', 'street': '12 Clement Town', 'city': 'Dehradun', 'state': 'Uttarakhand', 'zip': '248002', 'country': 'India', 'phone': '9988123456'}, {'name': 'Vikram Singh', 'street': '77 Rohini Sector 7', 'city': 'Delhi', 'state': 'Delhi', 'zip': '110085', 'country': 'India', 'phone': '9012345678'}, {'name': 'Sneha Kapoor', 'street': '15 Bandra West', 'city': 'Mumbai', 'state': 'Maharashtra', 'zip': '400050', 'country': 'India', 'phone': '8899776655'}]</msg>
+<arg>${CSV_DATA}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-03-03T22:22:32.834085" elapsed="0.000308"/>
+</kw>
+<for flavor="IN">
+<iter>
+<kw name="Open Browser With SSL">
+<if>
+<branch type="IF" condition="'${BROWSER}' == 'chrome'">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-03-03T22:22:32.835474" level="INFO">${options} = &lt;selenium.webdriver.chrome.options.Options object at 0x00000210108A5D30&gt;</msg>
+<var>${options}</var>
+<arg>sys.modules['selenium.webdriver'].ChromeOptions()</arg>
+<arg>sys, selenium.webdriver</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-03-03T22:22:32.835203" elapsed="0.000293"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--ignore-certificate-errors</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="PASS" start="2026-03-03T22:22:32.835567" elapsed="0.000140"/>
+</kw>
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-03-03T22:22:32.835934" level="INFO">Opening browser 'chrome' to base url 'https://54.161.107.30/index.php?option=com_sppagebuilder&amp;view=page&amp;id=199'.</msg>
+<arg>${URL}</arg>
+<arg>chrome</arg>
+<arg>options=${options}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-03-03T22:22:32.835786" elapsed="5.030266"/>
+</kw>
+<status status="PASS" start="2026-03-03T22:22:32.835077" elapsed="5.031080"/>
+</branch>
+<branch type="ELSE IF" condition="'${BROWSER}' == 'firefox'">
+<kw name="Evaluate" owner="BuiltIn">
+<var>${options}</var>
+<arg>sys.modules['selenium.webdriver'].FirefoxOptions()</arg>
+<arg>sys, selenium.webdriver</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="NOT RUN" start="2026-03-03T22:22:37.866429" elapsed="0.000025"/>
+</kw>
+<kw name="Open Browser" owner="SeleniumLibrary">
+<arg>${URL}</arg>
+<arg>firefox</arg>
+<arg>options=${options}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="NOT RUN" start="2026-03-03T22:22:37.866592" elapsed="0.000026"/>
+</kw>
+<status status="NOT RUN" start="2026-03-03T22:22:37.866221" elapsed="0.000430"/>
+</branch>
+<branch type="ELSE IF" condition="'${BROWSER}' == 'edge'">
+<kw name="Evaluate" owner="BuiltIn">
+<var>${options}</var>
+<arg>sys.modules['selenium.webdriver'].EdgeOptions()</arg>
+<arg>sys, selenium.webdriver</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="NOT RUN" start="2026-03-03T22:22:37.866732" elapsed="0.000019"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--ignore-certificate-errors</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="NOT RUN" start="2026-03-03T22:22:37.866825" elapsed="0.000021"/>
+</kw>
+<kw name="Open Browser" owner="SeleniumLibrary">
+<arg>${URL}</arg>
+<arg>edge</arg>
+<arg>options=${options}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="NOT RUN" start="2026-03-03T22:22:37.866913" elapsed="0.000012"/>
+</kw>
+<status status="NOT RUN" start="2026-03-03T22:22:37.866677" elapsed="0.000271"/>
+</branch>
+<status status="PASS" start="2026-03-03T22:22:32.835061" elapsed="5.031916"/>
+</if>
+<status status="PASS" start="2026-03-03T22:22:32.834923" elapsed="5.032124"/>
+</kw>
+<kw name="Set Selenium Speed" owner="SeleniumLibrary">
+<arg>${SELSPEED}</arg>
+<doc>Sets the delay that is waited after each Selenium command.</doc>
+<status status="PASS" start="2026-03-03T22:22:37.867113" elapsed="0.000613"/>
+</kw>
+<kw name="Handle Cookie Banner">
+<kw name="Get Environment Variable" owner="OperatingSystem">
+<msg time="2026-03-03T22:22:37.871387" level="INFO">${cookie_action} = Accept</msg>
+<var>${cookie_action}</var>
+<arg>COOKIES</arg>
+<arg>Accept</arg>
+<doc>Returns the value of an environment variable with the given name.</doc>
+<status status="PASS" start="2026-03-03T22:22:37.871244" elapsed="0.000164"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Element Should Be Visible" owner="SeleniumLibrary">
+<msg time="2026-03-03T22:22:37.998093" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-25.png"&gt;&lt;img src="selenium-screenshot-25.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-03-03T22:22:37.998342" level="FAIL">The element 'id:easycookieinfo' should be visible, but it is not.</msg>
+<arg>id:easycookieinfo</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<status status="FAIL" start="2026-03-03T22:22:37.871722" elapsed="0.128735">The element 'id:easycookieinfo' should be visible, but it is not.</status>
+</kw>
+<msg time="2026-03-03T22:22:38.000611" level="INFO">${banner_present} = False</msg>
+<var>${banner_present}</var>
+<arg>Element Should Be Visible</arg>
+<arg>id:easycookieinfo</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-03-03T22:22:37.871485" elapsed="0.129162"/>
+</kw>
+<if>
+<branch type="IF" condition="${banner_present}">
+<if>
+<branch type="IF" condition="'${cookie_action}' == 'Accept'">
+<kw name="Click Element" owner="SeleniumLibrary">
+<arg>xpath://span[@class='accept']//a</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-03-03T22:22:38.000999" elapsed="0.000026"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<arg>Cookie accepted</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" start="2026-03-03T22:22:38.001126" elapsed="0.000028"/>
+</kw>
+<status status="NOT RUN" start="2026-03-03T22:22:38.000877" elapsed="0.000317"/>
+</branch>
+<branch type="ELSE IF" condition="'${cookie_action}' == 'Decline'">
+<kw name="Click Element" owner="SeleniumLibrary">
+<arg>xpath://span[@class='decline']//a</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-03-03T22:22:38.001320" elapsed="0.000024"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<arg>Cookie declined</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" start="2026-03-03T22:22:38.001454" elapsed="0.000028"/>
+</kw>
+<status status="NOT RUN" start="2026-03-03T22:22:38.001235" elapsed="0.000285"/>
+</branch>
+<status status="NOT RUN" start="2026-03-03T22:22:38.000861" elapsed="0.000693"/>
+</if>
+<kw name="Sleep" owner="BuiltIn">
+<arg>1s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" start="2026-03-03T22:22:38.001625" elapsed="0.000021"/>
+</kw>
+<status status="NOT RUN" start="2026-03-03T22:22:38.000762" elapsed="0.001043"/>
+</branch>
+<status status="PASS" start="2026-03-03T22:22:38.000736" elapsed="0.001116"/>
+</if>
+<status status="PASS" start="2026-03-03T22:22:37.867939" elapsed="0.133979"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-03T22:22:38.002583" level="INFO">Typing text 'Rohan Mehta' into text field 'id=name'.</msg>
+<arg>id=name</arg>
+<arg>${row['name']}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-03T22:22:38.002012" elapsed="0.099497"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-03T22:22:38.102677" level="INFO">Typing text '88 Andheri East' into text field 'id=street'.</msg>
+<arg>id=street</arg>
+<arg>${row['street']}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-03T22:22:38.101800" elapsed="0.114921"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-03T22:22:38.217685" level="INFO">Typing text 'Mumbai' into text field 'id=city'.</msg>
+<arg>id=city</arg>
+<arg>${row['city']}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-03T22:22:38.216975" elapsed="0.086411"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-03T22:22:38.304507" level="INFO">Typing text 'Maharashtra' into text field 'id=state'.</msg>
+<arg>id=state</arg>
+<arg>${row['state']}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-03T22:22:38.303719" elapsed="0.087936"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-03T22:22:38.392658" level="INFO">Typing text '400069' into text field 'id=zip'.</msg>
+<arg>id=zip</arg>
+<arg>${row['zip']}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-03T22:22:38.391918" elapsed="0.072979"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-03T22:22:38.465824" level="INFO">Typing text 'India' into text field 'id=country'.</msg>
+<arg>id=country</arg>
+<arg>${row['country']}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-03T22:22:38.465147" elapsed="0.073996"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-03T22:22:38.539846" level="INFO">Typing text '9988776655' into text field 'id=phone'.</msg>
+<arg>id=phone</arg>
+<arg>${row['phone']}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-03T22:22:38.539353" elapsed="0.083066"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-03-03T22:22:38.623053" level="INFO">Clicking button 'class:submit-btn'.</msg>
+<arg>class:submit-btn</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-03T22:22:38.622721" elapsed="0.121733"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-03-03T22:22:38.744697" elapsed="2.132156"/>
+</kw>
+<var name="${row}">{'name': 'Rohan Mehta', 'street': '88 Andheri East', 'city': 'Mumbai', 'state': 'Maharashtra', 'zip': '400069', 'country': 'India', 'phone': '9988776655'}</var>
+<status status="PASS" start="2026-03-03T22:22:32.834759" elapsed="8.042233"/>
+</iter>
+<iter>
+<kw name="Open Browser With SSL">
+<if>
+<branch type="IF" condition="'${BROWSER}' == 'chrome'">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-03-03T22:22:40.878066" level="INFO">${options} = &lt;selenium.webdriver.chrome.options.Options object at 0x00000210108FCF50&gt;</msg>
+<var>${options}</var>
+<arg>sys.modules['selenium.webdriver'].ChromeOptions()</arg>
+<arg>sys, selenium.webdriver</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-03-03T22:22:40.877744" elapsed="0.000344"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--ignore-certificate-errors</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="PASS" start="2026-03-03T22:22:40.878158" elapsed="0.000146"/>
+</kw>
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-03-03T22:22:40.878542" level="INFO">Opening browser 'chrome' to base url 'https://54.161.107.30/index.php?option=com_sppagebuilder&amp;view=page&amp;id=199'.</msg>
+<arg>${URL}</arg>
+<arg>chrome</arg>
+<arg>options=${options}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-03-03T22:22:40.878390" elapsed="5.564669"/>
+</kw>
+<status status="PASS" start="2026-03-03T22:22:40.877587" elapsed="5.565571"/>
+</branch>
+<branch type="ELSE IF" condition="'${BROWSER}' == 'firefox'">
+<kw name="Evaluate" owner="BuiltIn">
+<var>${options}</var>
+<arg>sys.modules['selenium.webdriver'].FirefoxOptions()</arg>
+<arg>sys, selenium.webdriver</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="NOT RUN" start="2026-03-03T22:22:46.443367" elapsed="0.000025"/>
+</kw>
+<kw name="Open Browser" owner="SeleniumLibrary">
+<arg>${URL}</arg>
+<arg>firefox</arg>
+<arg>options=${options}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="NOT RUN" start="2026-03-03T22:22:46.443511" elapsed="0.000026"/>
+</kw>
+<status status="NOT RUN" start="2026-03-03T22:22:46.443204" elapsed="0.000361"/>
+</branch>
+<branch type="ELSE IF" condition="'${BROWSER}' == 'edge'">
+<kw name="Evaluate" owner="BuiltIn">
+<var>${options}</var>
+<arg>sys.modules['selenium.webdriver'].EdgeOptions()</arg>
+<arg>sys, selenium.webdriver</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="NOT RUN" start="2026-03-03T22:22:46.443654" elapsed="0.000025"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--ignore-certificate-errors</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="NOT RUN" start="2026-03-03T22:22:46.443753" elapsed="0.000021"/>
+</kw>
+<kw name="Open Browser" owner="SeleniumLibrary">
+<arg>${URL}</arg>
+<arg>edge</arg>
+<arg>options=${options}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="NOT RUN" start="2026-03-03T22:22:46.443857" elapsed="0.000018"/>
+</kw>
+<status status="NOT RUN" start="2026-03-03T22:22:46.443594" elapsed="0.000316"/>
+</branch>
+<status status="PASS" start="2026-03-03T22:22:40.877573" elapsed="5.566362"/>
+</if>
+<status status="PASS" start="2026-03-03T22:22:40.877421" elapsed="5.566572"/>
+</kw>
+<kw name="Set Selenium Speed" owner="SeleniumLibrary">
+<arg>${SELSPEED}</arg>
+<doc>Sets the delay that is waited after each Selenium command.</doc>
+<status status="PASS" start="2026-03-03T22:22:46.444063" elapsed="0.000253"/>
+</kw>
+<kw name="Handle Cookie Banner">
+<kw name="Get Environment Variable" owner="OperatingSystem">
+<msg time="2026-03-03T22:22:46.444907" level="INFO">${cookie_action} = Accept</msg>
+<var>${cookie_action}</var>
+<arg>COOKIES</arg>
+<arg>Accept</arg>
+<doc>Returns the value of an environment variable with the given name.</doc>
+<status status="PASS" start="2026-03-03T22:22:46.444756" elapsed="0.000178"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Element Should Be Visible" owner="SeleniumLibrary">
+<msg time="2026-03-03T22:22:46.581849" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-26.png"&gt;&lt;img src="selenium-screenshot-26.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-03-03T22:22:46.582017" level="FAIL">The element 'id:easycookieinfo' should be visible, but it is not.</msg>
+<arg>id:easycookieinfo</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<status status="FAIL" start="2026-03-03T22:22:46.445310" elapsed="0.137498">The element 'id:easycookieinfo' should be visible, but it is not.</status>
+</kw>
+<msg time="2026-03-03T22:22:46.582988" level="INFO">${banner_present} = False</msg>
+<var>${banner_present}</var>
+<arg>Element Should Be Visible</arg>
+<arg>id:easycookieinfo</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-03-03T22:22:46.445037" elapsed="0.137991"/>
+</kw>
+<if>
+<branch type="IF" condition="${banner_present}">
+<if>
+<branch type="IF" condition="'${cookie_action}' == 'Accept'">
+<kw name="Click Element" owner="SeleniumLibrary">
+<arg>xpath://span[@class='accept']//a</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-03-03T22:22:46.583536" elapsed="0.000035"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<arg>Cookie accepted</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" start="2026-03-03T22:22:46.583703" elapsed="0.000030"/>
+</kw>
+<status status="NOT RUN" start="2026-03-03T22:22:46.583390" elapsed="0.000380"/>
+</branch>
+<branch type="ELSE IF" condition="'${cookie_action}' == 'Decline'">
+<kw name="Click Element" owner="SeleniumLibrary">
+<arg>xpath://span[@class='decline']//a</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-03-03T22:22:46.583925" elapsed="0.000032"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<arg>Cookie declined</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" start="2026-03-03T22:22:46.584052" elapsed="0.000025"/>
+</kw>
+<status status="NOT RUN" start="2026-03-03T22:22:46.583822" elapsed="0.000302"/>
+</branch>
+<status status="NOT RUN" start="2026-03-03T22:22:46.583371" elapsed="0.000792"/>
+</if>
+<kw name="Sleep" owner="BuiltIn">
+<arg>1s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" start="2026-03-03T22:22:46.584248" elapsed="0.000031"/>
+</kw>
+<status status="NOT RUN" start="2026-03-03T22:22:46.583232" elapsed="0.001085"/>
+</branch>
+<status status="PASS" start="2026-03-03T22:22:46.583194" elapsed="0.001164"/>
+</if>
+<status status="PASS" start="2026-03-03T22:22:46.444560" elapsed="0.139867"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-03T22:22:46.585294" level="INFO">Typing text 'Ananya Joshi' into text field 'id=name'.</msg>
+<arg>id=name</arg>
+<arg>${row['name']}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-03T22:22:46.584541" elapsed="0.095020"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-03T22:22:46.680516" level="INFO">Typing text '12 Clement Town' into text field 'id=street'.</msg>
+<arg>id=street</arg>
+<arg>${row['street']}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-03T22:22:46.679839" elapsed="0.120308"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-03T22:22:46.801153" level="INFO">Typing text 'Dehradun' into text field 'id=city'.</msg>
+<arg>id=city</arg>
+<arg>${row['city']}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-03T22:22:46.800373" elapsed="0.083402"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-03T22:22:46.884771" level="INFO">Typing text 'Uttarakhand' into text field 'id=state'.</msg>
+<arg>id=state</arg>
+<arg>${row['state']}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-03T22:22:46.884044" elapsed="0.088606"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-03T22:22:46.973498" level="INFO">Typing text '248002' into text field 'id=zip'.</msg>
+<arg>id=zip</arg>
+<arg>${row['zip']}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-03T22:22:46.972924" elapsed="0.075914"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-03T22:22:47.049536" level="INFO">Typing text 'India' into text field 'id=country'.</msg>
+<arg>id=country</arg>
+<arg>${row['country']}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-03T22:22:47.049042" elapsed="0.079456"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-03T22:22:47.129264" level="INFO">Typing text '9988123456' into text field 'id=phone'.</msg>
+<arg>id=phone</arg>
+<arg>${row['phone']}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-03T22:22:47.128735" elapsed="0.095090"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-03-03T22:22:47.224326" level="INFO">Clicking button 'class:submit-btn'.</msg>
+<arg>class:submit-btn</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-03T22:22:47.224109" elapsed="0.114967"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-03-03T22:22:47.339277" elapsed="2.139905"/>
+</kw>
+<var name="${row}">{'name': 'Ananya Joshi', 'street': '12 Clement Town', 'city': 'Dehradun', 'state': 'Uttarakhand', 'zip': '248002', 'country': 'India', 'phone': '9988123456'}</var>
+<status status="PASS" start="2026-03-03T22:22:40.877213" elapsed="8.602081"/>
+</iter>
+<iter>
+<kw name="Open Browser With SSL">
+<if>
+<branch type="IF" condition="'${BROWSER}' == 'chrome'">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-03-03T22:22:49.480401" level="INFO">${options} = &lt;selenium.webdriver.chrome.options.Options object at 0x00000210108FEE90&gt;</msg>
+<var>${options}</var>
+<arg>sys.modules['selenium.webdriver'].ChromeOptions()</arg>
+<arg>sys, selenium.webdriver</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-03-03T22:22:49.480135" elapsed="0.000286"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--ignore-certificate-errors</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="PASS" start="2026-03-03T22:22:49.480484" elapsed="0.000148"/>
+</kw>
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-03-03T22:22:49.480834" level="INFO">Opening browser 'chrome' to base url 'https://54.161.107.30/index.php?option=com_sppagebuilder&amp;view=page&amp;id=199'.</msg>
+<arg>${URL}</arg>
+<arg>chrome</arg>
+<arg>options=${options}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-03-03T22:22:49.480706" elapsed="5.315493"/>
+</kw>
+<status status="PASS" start="2026-03-03T22:22:49.479992" elapsed="5.316335"/>
+</branch>
+<branch type="ELSE IF" condition="'${BROWSER}' == 'firefox'">
+<kw name="Evaluate" owner="BuiltIn">
+<var>${options}</var>
+<arg>sys.modules['selenium.webdriver'].FirefoxOptions()</arg>
+<arg>sys, selenium.webdriver</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="NOT RUN" start="2026-03-03T22:22:54.796578" elapsed="0.000037"/>
+</kw>
+<kw name="Open Browser" owner="SeleniumLibrary">
+<arg>${URL}</arg>
+<arg>firefox</arg>
+<arg>options=${options}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="NOT RUN" start="2026-03-03T22:22:54.796781" elapsed="0.000039"/>
+</kw>
+<status status="NOT RUN" start="2026-03-03T22:22:54.796390" elapsed="0.000487"/>
+</branch>
+<branch type="ELSE IF" condition="'${BROWSER}' == 'edge'">
+<kw name="Evaluate" owner="BuiltIn">
+<var>${options}</var>
+<arg>sys.modules['selenium.webdriver'].EdgeOptions()</arg>
+<arg>sys, selenium.webdriver</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="NOT RUN" start="2026-03-03T22:22:54.797021" elapsed="0.000033"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--ignore-certificate-errors</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="NOT RUN" start="2026-03-03T22:22:54.797262" elapsed="0.000034"/>
+</kw>
+<kw name="Open Browser" owner="SeleniumLibrary">
+<arg>${URL}</arg>
+<arg>edge</arg>
+<arg>options=${options}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="NOT RUN" start="2026-03-03T22:22:54.797432" elapsed="0.000062"/>
+</kw>
+<status status="NOT RUN" start="2026-03-03T22:22:54.796924" elapsed="0.000629"/>
+</branch>
+<status status="PASS" start="2026-03-03T22:22:49.479978" elapsed="5.317615"/>
+</if>
+<status status="PASS" start="2026-03-03T22:22:49.479799" elapsed="5.317880"/>
+</kw>
+<kw name="Set Selenium Speed" owner="SeleniumLibrary">
+<arg>${SELSPEED}</arg>
+<doc>Sets the delay that is waited after each Selenium command.</doc>
+<status status="PASS" start="2026-03-03T22:22:54.797798" elapsed="0.000322"/>
+</kw>
+<kw name="Handle Cookie Banner">
+<kw name="Get Environment Variable" owner="OperatingSystem">
+<msg time="2026-03-03T22:22:54.798870" level="INFO">${cookie_action} = Accept</msg>
+<var>${cookie_action}</var>
+<arg>COOKIES</arg>
+<arg>Accept</arg>
+<doc>Returns the value of an environment variable with the given name.</doc>
+<status status="PASS" start="2026-03-03T22:22:54.798669" elapsed="0.000237"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Element Should Be Visible" owner="SeleniumLibrary">
+<msg time="2026-03-03T22:22:54.916321" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-27.png"&gt;&lt;img src="selenium-screenshot-27.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-03-03T22:22:54.916546" level="FAIL">The element 'id:easycookieinfo' should be visible, but it is not.</msg>
+<arg>id:easycookieinfo</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<status status="FAIL" start="2026-03-03T22:22:54.799310" elapsed="0.118104">The element 'id:easycookieinfo' should be visible, but it is not.</status>
+</kw>
+<msg time="2026-03-03T22:22:54.917638" level="INFO">${banner_present} = False</msg>
+<var>${banner_present}</var>
+<arg>Element Should Be Visible</arg>
+<arg>id:easycookieinfo</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-03-03T22:22:54.799009" elapsed="0.118669"/>
+</kw>
+<if>
+<branch type="IF" condition="${banner_present}">
+<if>
+<branch type="IF" condition="'${cookie_action}' == 'Accept'">
+<kw name="Click Element" owner="SeleniumLibrary">
+<arg>xpath://span[@class='accept']//a</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-03-03T22:22:54.918086" elapsed="0.000036"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<arg>Cookie accepted</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" start="2026-03-03T22:22:54.918228" elapsed="0.000026"/>
+</kw>
+<status status="NOT RUN" start="2026-03-03T22:22:54.917946" elapsed="0.000351"/>
+</branch>
+<branch type="ELSE IF" condition="'${cookie_action}' == 'Decline'">
+<kw name="Click Element" owner="SeleniumLibrary">
+<arg>xpath://span[@class='decline']//a</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-03-03T22:22:54.918443" elapsed="0.000021"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<arg>Cookie declined</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" start="2026-03-03T22:22:54.918540" elapsed="0.000022"/>
+</kw>
+<status status="NOT RUN" start="2026-03-03T22:22:54.918346" elapsed="0.000249"/>
+</branch>
+<status status="NOT RUN" start="2026-03-03T22:22:54.917931" elapsed="0.000696"/>
+</if>
+<kw name="Sleep" owner="BuiltIn">
+<arg>1s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" start="2026-03-03T22:22:54.918689" elapsed="0.000019"/>
+</kw>
+<status status="NOT RUN" start="2026-03-03T22:22:54.917813" elapsed="0.000927"/>
+</branch>
+<status status="PASS" start="2026-03-03T22:22:54.917781" elapsed="0.000991"/>
+</if>
+<status status="PASS" start="2026-03-03T22:22:54.798419" elapsed="0.120410"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-03T22:22:54.919487" level="INFO">Typing text 'Vikram Singh' into text field 'id=name'.</msg>
+<arg>id=name</arg>
+<arg>${row['name']}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-03T22:22:54.918912" elapsed="0.103221"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-03T22:22:55.023188" level="INFO">Typing text '77 Rohini Sector 7' into text field 'id=street'.</msg>
+<arg>id=street</arg>
+<arg>${row['street']}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-03T22:22:55.022417" elapsed="0.115958"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-03T22:22:55.139318" level="INFO">Typing text 'Delhi' into text field 'id=city'.</msg>
+<arg>id=city</arg>
+<arg>${row['city']}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-03T22:22:55.138629" elapsed="0.080641"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-03T22:22:55.220125" level="INFO">Typing text 'Delhi' into text field 'id=state'.</msg>
+<arg>id=state</arg>
+<arg>${row['state']}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-03T22:22:55.219508" elapsed="0.081952"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-03T22:22:55.302567" level="INFO">Typing text '110085' into text field 'id=zip'.</msg>
+<arg>id=zip</arg>
+<arg>${row['zip']}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-03T22:22:55.301759" elapsed="0.076372"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-03T22:22:55.378796" level="INFO">Typing text 'India' into text field 'id=country'.</msg>
+<arg>id=country</arg>
+<arg>${row['country']}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-03T22:22:55.378325" elapsed="0.089906"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-03T22:22:55.468895" level="INFO">Typing text '9012345678' into text field 'id=phone'.</msg>
+<arg>id=phone</arg>
+<arg>${row['phone']}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-03T22:22:55.468417" elapsed="0.087601"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-03-03T22:22:55.556602" level="INFO">Clicking button 'class:submit-btn'.</msg>
+<arg>class:submit-btn</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-03T22:22:55.556307" elapsed="0.120638"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-03-03T22:22:55.677171" elapsed="2.138160"/>
+</kw>
+<var name="${row}">{'name': 'Vikram Singh', 'street': '77 Rohini Sector 7', 'city': 'Delhi', 'state': 'Delhi', 'zip': '110085', 'country': 'India', 'phone': '9012345678'}</var>
+<status status="PASS" start="2026-03-03T22:22:49.479539" elapsed="8.335891"/>
+</iter>
+<iter>
+<kw name="Open Browser With SSL">
+<if>
+<branch type="IF" condition="'${BROWSER}' == 'chrome'">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-03-03T22:22:57.816462" level="INFO">${options} = &lt;selenium.webdriver.chrome.options.Options object at 0x00000210107A7CE0&gt;</msg>
+<var>${options}</var>
+<arg>sys.modules['selenium.webdriver'].ChromeOptions()</arg>
+<arg>sys, selenium.webdriver</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-03-03T22:22:57.816178" elapsed="0.000404"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--ignore-certificate-errors</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="PASS" start="2026-03-03T22:22:57.816664" elapsed="0.000165"/>
+</kw>
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-03-03T22:22:57.817085" level="INFO">Opening browser 'chrome' to base url 'https://54.161.107.30/index.php?option=com_sppagebuilder&amp;view=page&amp;id=199'.</msg>
+<arg>${URL}</arg>
+<arg>chrome</arg>
+<arg>options=${options}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-03-03T22:22:57.816930" elapsed="5.225713"/>
+</kw>
+<status status="PASS" start="2026-03-03T22:22:57.816011" elapsed="5.226743"/>
+</branch>
+<branch type="ELSE IF" condition="'${BROWSER}' == 'firefox'">
+<kw name="Evaluate" owner="BuiltIn">
+<var>${options}</var>
+<arg>sys.modules['selenium.webdriver'].FirefoxOptions()</arg>
+<arg>sys, selenium.webdriver</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="NOT RUN" start="2026-03-03T22:23:03.042946" elapsed="0.000024"/>
+</kw>
+<kw name="Open Browser" owner="SeleniumLibrary">
+<arg>${URL}</arg>
+<arg>firefox</arg>
+<arg>options=${options}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="NOT RUN" start="2026-03-03T22:23:03.043066" elapsed="0.000024"/>
+</kw>
+<status status="NOT RUN" start="2026-03-03T22:23:03.042798" elapsed="0.000327"/>
+</branch>
+<branch type="ELSE IF" condition="'${BROWSER}' == 'edge'">
+<kw name="Evaluate" owner="BuiltIn">
+<var>${options}</var>
+<arg>sys.modules['selenium.webdriver'].EdgeOptions()</arg>
+<arg>sys, selenium.webdriver</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="NOT RUN" start="2026-03-03T22:23:03.043210" elapsed="0.000015"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--ignore-certificate-errors</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="NOT RUN" start="2026-03-03T22:23:03.043274" elapsed="0.000015"/>
+</kw>
+<kw name="Open Browser" owner="SeleniumLibrary">
+<arg>${URL}</arg>
+<arg>edge</arg>
+<arg>options=${options}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="NOT RUN" start="2026-03-03T22:23:03.043364" elapsed="0.000021"/>
+</kw>
+<status status="NOT RUN" start="2026-03-03T22:23:03.043147" elapsed="0.000262"/>
+</branch>
+<status status="PASS" start="2026-03-03T22:22:57.815996" elapsed="5.227437"/>
+</if>
+<status status="PASS" start="2026-03-03T22:22:57.815823" elapsed="5.227666"/>
+</kw>
+<kw name="Set Selenium Speed" owner="SeleniumLibrary">
+<arg>${SELSPEED}</arg>
+<doc>Sets the delay that is waited after each Selenium command.</doc>
+<status status="PASS" start="2026-03-03T22:23:03.043546" elapsed="0.000275"/>
+</kw>
+<kw name="Handle Cookie Banner">
+<kw name="Get Environment Variable" owner="OperatingSystem">
+<msg time="2026-03-03T22:23:03.044319" level="INFO">${cookie_action} = Accept</msg>
+<var>${cookie_action}</var>
+<arg>COOKIES</arg>
+<arg>Accept</arg>
+<doc>Returns the value of an environment variable with the given name.</doc>
+<status status="PASS" start="2026-03-03T22:23:03.044188" elapsed="0.000152"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Element Should Be Visible" owner="SeleniumLibrary">
+<msg time="2026-03-03T22:23:03.171803" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-28.png"&gt;&lt;img src="selenium-screenshot-28.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-03-03T22:23:03.171950" level="FAIL">The element 'id:easycookieinfo' should be visible, but it is not.</msg>
+<arg>id:easycookieinfo</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<status status="FAIL" start="2026-03-03T22:23:03.044653" elapsed="0.127822">The element 'id:easycookieinfo' should be visible, but it is not.</status>
+</kw>
+<msg time="2026-03-03T22:23:03.172630" level="INFO">${banner_present} = False</msg>
+<var>${banner_present}</var>
+<arg>Element Should Be Visible</arg>
+<arg>id:easycookieinfo</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-03-03T22:23:03.044413" elapsed="0.128245"/>
+</kw>
+<if>
+<branch type="IF" condition="${banner_present}">
+<if>
+<branch type="IF" condition="'${cookie_action}' == 'Accept'">
+<kw name="Click Element" owner="SeleniumLibrary">
+<arg>xpath://span[@class='accept']//a</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-03-03T22:23:03.172969" elapsed="0.000025"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<arg>Cookie accepted</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" start="2026-03-03T22:23:03.173088" elapsed="0.000034"/>
+</kw>
+<status status="NOT RUN" start="2026-03-03T22:23:03.172858" elapsed="0.000296"/>
+</branch>
+<branch type="ELSE IF" condition="'${cookie_action}' == 'Decline'">
+<kw name="Click Element" owner="SeleniumLibrary">
+<arg>xpath://span[@class='decline']//a</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-03-03T22:23:03.173237" elapsed="0.000014"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<arg>Cookie declined</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" start="2026-03-03T22:23:03.173301" elapsed="0.000020"/>
+</kw>
+<status status="NOT RUN" start="2026-03-03T22:23:03.173182" elapsed="0.000158"/>
+</branch>
+<status status="NOT RUN" start="2026-03-03T22:23:03.172850" elapsed="0.000507"/>
+</if>
+<kw name="Sleep" owner="BuiltIn">
+<arg>1s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" start="2026-03-03T22:23:03.173400" elapsed="0.000018"/>
+</kw>
+<status status="NOT RUN" start="2026-03-03T22:23:03.172772" elapsed="0.000674"/>
+</branch>
+<status status="PASS" start="2026-03-03T22:23:03.172744" elapsed="0.000728"/>
+</if>
+<status status="PASS" start="2026-03-03T22:23:03.044017" elapsed="0.129508"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-03T22:23:03.174044" level="INFO">Typing text 'Sneha Kapoor' into text field 'id=name'.</msg>
+<arg>id=name</arg>
+<arg>${row['name']}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-03T22:23:03.173592" elapsed="0.106174"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-03T22:23:03.280857" level="INFO">Typing text '15 Bandra West' into text field 'id=street'.</msg>
+<arg>id=street</arg>
+<arg>${row['street']}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-03T22:23:03.280052" elapsed="0.113560"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-03T22:23:03.394531" level="INFO">Typing text 'Mumbai' into text field 'id=city'.</msg>
+<arg>id=city</arg>
+<arg>${row['city']}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-03T22:23:03.393839" elapsed="0.080561"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-03T22:23:03.475961" level="INFO">Typing text 'Maharashtra' into text field 'id=state'.</msg>
+<arg>id=state</arg>
+<arg>${row['state']}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-03T22:23:03.474615" elapsed="0.102821"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-03T22:23:03.578383" level="INFO">Typing text '400050' into text field 'id=zip'.</msg>
+<arg>id=zip</arg>
+<arg>${row['zip']}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-03T22:23:03.577823" elapsed="0.071559"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-03T22:23:03.650328" level="INFO">Typing text 'India' into text field 'id=country'.</msg>
+<arg>id=country</arg>
+<arg>${row['country']}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-03T22:23:03.649666" elapsed="0.083963"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-03T22:23:03.734337" level="INFO">Typing text '8899776655' into text field 'id=phone'.</msg>
+<arg>id=phone</arg>
+<arg>${row['phone']}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-03T22:23:03.733830" elapsed="0.099455"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-03-03T22:23:03.833776" level="INFO">Clicking button 'class:submit-btn'.</msg>
+<arg>class:submit-btn</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-03T22:23:03.833537" elapsed="0.119116"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-03-03T22:23:03.952916" elapsed="2.144121"/>
+</kw>
+<var name="${row}">{'name': 'Sneha Kapoor', 'street': '15 Bandra West', 'city': 'Mumbai', 'state': 'Maharashtra', 'zip': '400050', 'country': 'India', 'phone': '8899776655'}</var>
+<status status="PASS" start="2026-03-03T22:22:57.815620" elapsed="8.281537"/>
+</iter>
+<var>${row}</var>
+<value>@{CSV_DATA}[2:]</value>
+<status status="PASS" start="2026-03-03T22:22:32.834524" elapsed="33.262704"/>
+</for>
+<doc>Iterate through the CSV data and submit the form for each row</doc>
+<status status="PASS" start="2026-03-03T22:22:32.833132" elapsed="33.264499"/>
+</test>
+<test id="s1-t2" name="Fill form with data from JSON" line="34">
+<for flavor="IN">
+<iter>
+<kw name="Open Browser With SSL">
+<if>
+<branch type="IF" condition="'${BROWSER}' == 'chrome'">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-03-03T22:23:06.100006" level="INFO">${options} = &lt;selenium.webdriver.chrome.options.Options object at 0x00000210108F1BA0&gt;</msg>
+<var>${options}</var>
+<arg>sys.modules['selenium.webdriver'].ChromeOptions()</arg>
+<arg>sys, selenium.webdriver</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-03-03T22:23:06.099680" elapsed="0.000351"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--ignore-certificate-errors</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="PASS" start="2026-03-03T22:23:06.100113" elapsed="0.000240"/>
+</kw>
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-03-03T22:23:06.100583" level="INFO">Opening browser 'chrome' to base url 'https://54.161.107.30/index.php?option=com_sppagebuilder&amp;view=page&amp;id=199'.</msg>
+<arg>${URL}</arg>
+<arg>chrome</arg>
+<arg>options=${options}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-03-03T22:23:06.100438" elapsed="5.390357"/>
+</kw>
+<status status="PASS" start="2026-03-03T22:23:06.099487" elapsed="5.391444"/>
+</branch>
+<branch type="ELSE IF" condition="'${BROWSER}' == 'firefox'">
+<kw name="Evaluate" owner="BuiltIn">
+<var>${options}</var>
+<arg>sys.modules['selenium.webdriver'].FirefoxOptions()</arg>
+<arg>sys, selenium.webdriver</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="NOT RUN" start="2026-03-03T22:23:11.491168" elapsed="0.000038"/>
+</kw>
+<kw name="Open Browser" owner="SeleniumLibrary">
+<arg>${URL}</arg>
+<arg>firefox</arg>
+<arg>options=${options}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="NOT RUN" start="2026-03-03T22:23:11.491350" elapsed="0.000027"/>
+</kw>
+<status status="NOT RUN" start="2026-03-03T22:23:11.490990" elapsed="0.000424"/>
+</branch>
+<branch type="ELSE IF" condition="'${BROWSER}' == 'edge'">
+<kw name="Evaluate" owner="BuiltIn">
+<var>${options}</var>
+<arg>sys.modules['selenium.webdriver'].EdgeOptions()</arg>
+<arg>sys, selenium.webdriver</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="NOT RUN" start="2026-03-03T22:23:11.491552" elapsed="0.000025"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--ignore-certificate-errors</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="NOT RUN" start="2026-03-03T22:23:11.491670" elapsed="0.000020"/>
+</kw>
+<kw name="Open Browser" owner="SeleniumLibrary">
+<arg>${URL}</arg>
+<arg>edge</arg>
+<arg>options=${options}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="NOT RUN" start="2026-03-03T22:23:11.491778" elapsed="0.000033"/>
+</kw>
+<status status="NOT RUN" start="2026-03-03T22:23:11.491450" elapsed="0.000406"/>
+</branch>
+<status status="PASS" start="2026-03-03T22:23:06.099474" elapsed="5.392421"/>
+</if>
+<status status="PASS" start="2026-03-03T22:23:06.099345" elapsed="5.392618"/>
+</kw>
+<kw name="Set Selenium Speed" owner="SeleniumLibrary">
+<arg>${SELSPEED}</arg>
+<doc>Sets the delay that is waited after each Selenium command.</doc>
+<status status="PASS" start="2026-03-03T22:23:11.492057" elapsed="0.000310"/>
+</kw>
+<kw name="Handle Cookie Banner">
+<kw name="Get Environment Variable" owner="OperatingSystem">
+<msg time="2026-03-03T22:23:11.493137" level="INFO">${cookie_action} = Accept</msg>
+<var>${cookie_action}</var>
+<arg>COOKIES</arg>
+<arg>Accept</arg>
+<doc>Returns the value of an environment variable with the given name.</doc>
+<status status="PASS" start="2026-03-03T22:23:11.492939" elapsed="0.000235"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Element Should Be Visible" owner="SeleniumLibrary">
+<msg time="2026-03-03T22:23:11.622199" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-29.png"&gt;&lt;img src="selenium-screenshot-29.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-03-03T22:23:11.622431" level="FAIL">The element 'id:easycookieinfo' should be visible, but it is not.</msg>
+<arg>id:easycookieinfo</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<status status="FAIL" start="2026-03-03T22:23:11.493670" elapsed="0.129450">The element 'id:easycookieinfo' should be visible, but it is not.</status>
+</kw>
+<msg time="2026-03-03T22:23:11.623272" level="INFO">${banner_present} = False</msg>
+<var>${banner_present}</var>
+<arg>Element Should Be Visible</arg>
+<arg>id:easycookieinfo</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-03-03T22:23:11.493322" elapsed="0.130038"/>
+</kw>
+<if>
+<branch type="IF" condition="${banner_present}">
+<if>
+<branch type="IF" condition="'${cookie_action}' == 'Accept'">
+<kw name="Click Element" owner="SeleniumLibrary">
+<arg>xpath://span[@class='accept']//a</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-03-03T22:23:11.623848" elapsed="0.000045"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<arg>Cookie accepted</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" start="2026-03-03T22:23:11.624056" elapsed="0.000044"/>
+</kw>
+<status status="NOT RUN" start="2026-03-03T22:23:11.623670" elapsed="0.000484"/>
+</branch>
+<branch type="ELSE IF" condition="'${cookie_action}' == 'Decline'">
+<kw name="Click Element" owner="SeleniumLibrary">
+<arg>xpath://span[@class='decline']//a</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-03-03T22:23:11.624516" elapsed="0.000037"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<arg>Cookie declined</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" start="2026-03-03T22:23:11.624649" elapsed="0.000032"/>
+</kw>
+<status status="NOT RUN" start="2026-03-03T22:23:11.624226" elapsed="0.000506"/>
+</branch>
+<status status="NOT RUN" start="2026-03-03T22:23:11.623653" elapsed="0.001115"/>
+</if>
+<kw name="Sleep" owner="BuiltIn">
+<arg>1s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" start="2026-03-03T22:23:11.624866" elapsed="0.000049"/>
+</kw>
+<status status="NOT RUN" start="2026-03-03T22:23:11.623524" elapsed="0.001456"/>
+</branch>
+<status status="PASS" start="2026-03-03T22:23:11.623489" elapsed="0.001606"/>
+</if>
+<status status="PASS" start="2026-03-03T22:23:11.492669" elapsed="0.132543"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-03T22:23:11.625925" level="INFO">Typing text 'Rohan Mehta' into text field 'id=name'.</msg>
+<arg>id=name</arg>
+<arg>${addr['name']}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-03T22:23:11.625327" elapsed="0.115788"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-03T22:23:11.742335" level="INFO">Typing text '88 Andheri East' into text field 'id=street'.</msg>
+<arg>id=street</arg>
+<arg>${addr['street']}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-03T22:23:11.741492" elapsed="0.110625"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-03T22:23:11.852796" level="INFO">Typing text 'Mumbai' into text field 'id=city'.</msg>
+<arg>id=city</arg>
+<arg>${addr['city']}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-03T22:23:11.852308" elapsed="0.082406"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-03T22:23:11.935650" level="INFO">Typing text 'Maharashtra' into text field 'id=state'.</msg>
+<arg>id=state</arg>
+<arg>${addr['state']}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-03T22:23:11.934959" elapsed="0.092327"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-03T22:23:12.027961" level="INFO">Typing text '400069' into text field 'id=zip'.</msg>
+<arg>id=zip</arg>
+<arg>${addr['zip']}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-03T22:23:12.027479" elapsed="0.076473"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-03T22:23:12.104626" level="INFO">Typing text 'India' into text field 'id=country'.</msg>
+<arg>id=country</arg>
+<arg>${addr['country']}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-03T22:23:12.104139" elapsed="0.082085"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-03T22:23:12.187105" level="INFO">Typing text '9988776655' into text field 'id=phone'.</msg>
+<arg>id=phone</arg>
+<arg>${addr['phone']}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-03T22:23:12.186507" elapsed="0.131460"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-03-03T22:23:12.318346" level="INFO">Clicking button 'class:submit-btn'.</msg>
+<arg>class:submit-btn</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-03T22:23:12.318159" elapsed="0.121503"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-03-03T22:23:12.439982" elapsed="2.137093"/>
+</kw>
+<var name="${addr}">{'name': 'Rohan Mehta', 'street': '88 Andheri East', 'city': 'Mumbai', 'state': 'Maharashtra', 'zip': '400069', 'country': 'India', 'phone': '9988776655'}</var>
+<status status="PASS" start="2026-03-03T22:23:06.099178" elapsed="8.478008"/>
+</iter>
+<iter>
+<kw name="Open Browser With SSL">
+<if>
+<branch type="IF" condition="'${BROWSER}' == 'chrome'">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-03-03T22:23:14.578202" level="INFO">${options} = &lt;selenium.webdriver.chrome.options.Options object at 0x0000021010812D50&gt;</msg>
+<var>${options}</var>
+<arg>sys.modules['selenium.webdriver'].ChromeOptions()</arg>
+<arg>sys, selenium.webdriver</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-03-03T22:23:14.577905" elapsed="0.000320"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--ignore-certificate-errors</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="PASS" start="2026-03-03T22:23:14.578305" elapsed="0.000173"/>
+</kw>
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-03-03T22:23:14.578710" level="INFO">Opening browser 'chrome' to base url 'https://54.161.107.30/index.php?option=com_sppagebuilder&amp;view=page&amp;id=199'.</msg>
+<arg>${URL}</arg>
+<arg>chrome</arg>
+<arg>options=${options}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-03-03T22:23:14.578565" elapsed="5.232938"/>
+</kw>
+<status status="PASS" start="2026-03-03T22:23:14.577745" elapsed="5.233889"/>
+</branch>
+<branch type="ELSE IF" condition="'${BROWSER}' == 'firefox'">
+<kw name="Evaluate" owner="BuiltIn">
+<var>${options}</var>
+<arg>sys.modules['selenium.webdriver'].FirefoxOptions()</arg>
+<arg>sys, selenium.webdriver</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="NOT RUN" start="2026-03-03T22:23:19.811898" elapsed="0.000065"/>
+</kw>
+<kw name="Open Browser" owner="SeleniumLibrary">
+<arg>${URL}</arg>
+<arg>firefox</arg>
+<arg>options=${options}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="NOT RUN" start="2026-03-03T22:23:19.812122" elapsed="0.000029"/>
+</kw>
+<status status="NOT RUN" start="2026-03-03T22:23:19.811700" elapsed="0.000497"/>
+</branch>
+<branch type="ELSE IF" condition="'${BROWSER}' == 'edge'">
+<kw name="Evaluate" owner="BuiltIn">
+<var>${options}</var>
+<arg>sys.modules['selenium.webdriver'].EdgeOptions()</arg>
+<arg>sys, selenium.webdriver</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="NOT RUN" start="2026-03-03T22:23:19.812345" elapsed="0.000032"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--ignore-certificate-errors</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="NOT RUN" start="2026-03-03T22:23:19.812493" elapsed="0.000035"/>
+</kw>
+<kw name="Open Browser" owner="SeleniumLibrary">
+<arg>${URL}</arg>
+<arg>edge</arg>
+<arg>options=${options}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="NOT RUN" start="2026-03-03T22:23:19.812654" elapsed="0.000035"/>
+</kw>
+<status status="NOT RUN" start="2026-03-03T22:23:19.812241" elapsed="0.000486"/>
+</branch>
+<status status="PASS" start="2026-03-03T22:23:14.577730" elapsed="5.235029"/>
+</if>
+<status status="PASS" start="2026-03-03T22:23:14.577572" elapsed="5.235267"/>
+</kw>
+<kw name="Set Selenium Speed" owner="SeleniumLibrary">
+<arg>${SELSPEED}</arg>
+<doc>Sets the delay that is waited after each Selenium command.</doc>
+<status status="PASS" start="2026-03-03T22:23:19.812954" elapsed="0.000309"/>
+</kw>
+<kw name="Handle Cookie Banner">
+<kw name="Get Environment Variable" owner="OperatingSystem">
+<msg time="2026-03-03T22:23:19.814046" level="INFO">${cookie_action} = Accept</msg>
+<var>${cookie_action}</var>
+<arg>COOKIES</arg>
+<arg>Accept</arg>
+<doc>Returns the value of an environment variable with the given name.</doc>
+<status status="PASS" start="2026-03-03T22:23:19.813792" elapsed="0.000287"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Element Should Be Visible" owner="SeleniumLibrary">
+<msg time="2026-03-03T22:23:19.965369" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-30.png"&gt;&lt;img src="selenium-screenshot-30.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-03-03T22:23:19.965575" level="FAIL">The element 'id:easycookieinfo' should be visible, but it is not.</msg>
+<arg>id:easycookieinfo</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<status status="FAIL" start="2026-03-03T22:23:19.814634" elapsed="0.151743">The element 'id:easycookieinfo' should be visible, but it is not.</status>
+</kw>
+<msg time="2026-03-03T22:23:19.966577" level="INFO">${banner_present} = False</msg>
+<var>${banner_present}</var>
+<arg>Element Should Be Visible</arg>
+<arg>id:easycookieinfo</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-03-03T22:23:19.814216" elapsed="0.152401"/>
+</kw>
+<if>
+<branch type="IF" condition="${banner_present}">
+<if>
+<branch type="IF" condition="'${cookie_action}' == 'Accept'">
+<kw name="Click Element" owner="SeleniumLibrary">
+<arg>xpath://span[@class='accept']//a</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-03-03T22:23:19.967277" elapsed="0.000039"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<arg>Cookie accepted</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" start="2026-03-03T22:23:19.967430" elapsed="0.000033"/>
+</kw>
+<status status="NOT RUN" start="2026-03-03T22:23:19.967126" elapsed="0.000382"/>
+</branch>
+<branch type="ELSE IF" condition="'${cookie_action}' == 'Decline'">
+<kw name="Click Element" owner="SeleniumLibrary">
+<arg>xpath://span[@class='decline']//a</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-03-03T22:23:19.967643" elapsed="0.000024"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<arg>Cookie declined</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" start="2026-03-03T22:23:19.967768" elapsed="0.000028"/>
+</kw>
+<status status="NOT RUN" start="2026-03-03T22:23:19.967552" elapsed="0.000286"/>
+</branch>
+<status status="NOT RUN" start="2026-03-03T22:23:19.967100" elapsed="0.000796"/>
+</if>
+<kw name="Sleep" owner="BuiltIn">
+<arg>1s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" start="2026-03-03T22:23:19.967977" elapsed="0.000029"/>
+</kw>
+<status status="NOT RUN" start="2026-03-03T22:23:19.966758" elapsed="0.001291"/>
+</branch>
+<status status="PASS" start="2026-03-03T22:23:19.966721" elapsed="0.001357"/>
+</if>
+<status status="PASS" start="2026-03-03T22:23:19.813535" elapsed="0.154609"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-03T22:23:19.968902" level="INFO">Typing text 'Ananya Joshi' into text field 'id=name'.</msg>
+<arg>id=name</arg>
+<arg>${addr['name']}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-03T22:23:19.968253" elapsed="0.101079"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-03T22:23:20.070318" level="INFO">Typing text '12 Clement Town' into text field 'id=street'.</msg>
+<arg>id=street</arg>
+<arg>${addr['street']}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-03T22:23:20.069609" elapsed="0.119283"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-03T22:23:20.190002" level="INFO">Typing text 'Dehradun' into text field 'id=city'.</msg>
+<arg>id=city</arg>
+<arg>${addr['city']}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-03T22:23:20.189162" elapsed="0.084553"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-03T22:23:20.274657" level="INFO">Typing text 'Uttarakhand' into text field 'id=state'.</msg>
+<arg>id=state</arg>
+<arg>${addr['state']}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-03T22:23:20.273954" elapsed="0.088395"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-03T22:23:20.363338" level="INFO">Typing text '248002' into text field 'id=zip'.</msg>
+<arg>id=zip</arg>
+<arg>${addr['zip']}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-03T22:23:20.362628" elapsed="0.073052"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-03T22:23:20.436582" level="INFO">Typing text 'India' into text field 'id=country'.</msg>
+<arg>id=country</arg>
+<arg>${addr['country']}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-03T22:23:20.435902" elapsed="0.070393"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-03T22:23:20.507391" level="INFO">Typing text '9988123456' into text field 'id=phone'.</msg>
+<arg>id=phone</arg>
+<arg>${addr['phone']}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-03T22:23:20.506594" elapsed="0.088920"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-03-03T22:23:20.596046" level="INFO">Clicking button 'class:submit-btn'.</msg>
+<arg>class:submit-btn</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-03T22:23:20.595775" elapsed="0.118355"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-03-03T22:23:20.714388" elapsed="2.129968"/>
+</kw>
+<var name="${addr}">{'name': 'Ananya Joshi', 'street': '12 Clement Town', 'city': 'Dehradun', 'state': 'Uttarakhand', 'zip': '248002', 'country': 'India', 'phone': '9988123456'}</var>
+<status status="PASS" start="2026-03-03T22:23:14.577381" elapsed="8.267102"/>
+</iter>
+<iter>
+<kw name="Open Browser With SSL">
+<if>
+<branch type="IF" condition="'${BROWSER}' == 'chrome'">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-03-03T22:23:22.845843" level="INFO">${options} = &lt;selenium.webdriver.chrome.options.Options object at 0x00000210107C7CE0&gt;</msg>
+<var>${options}</var>
+<arg>sys.modules['selenium.webdriver'].ChromeOptions()</arg>
+<arg>sys, selenium.webdriver</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-03-03T22:23:22.845499" elapsed="0.000368"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--ignore-certificate-errors</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="PASS" start="2026-03-03T22:23:22.845950" elapsed="0.000162"/>
+</kw>
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-03-03T22:23:22.846335" level="INFO">Opening browser 'chrome' to base url 'https://54.161.107.30/index.php?option=com_sppagebuilder&amp;view=page&amp;id=199'.</msg>
+<arg>${URL}</arg>
+<arg>chrome</arg>
+<arg>options=${options}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-03-03T22:23:22.846195" elapsed="5.392001"/>
+</kw>
+<status status="PASS" start="2026-03-03T22:23:22.845264" elapsed="5.393097"/>
+</branch>
+<branch type="ELSE IF" condition="'${BROWSER}' == 'firefox'">
+<kw name="Evaluate" owner="BuiltIn">
+<var>${options}</var>
+<arg>sys.modules['selenium.webdriver'].FirefoxOptions()</arg>
+<arg>sys, selenium.webdriver</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="NOT RUN" start="2026-03-03T22:23:28.238635" elapsed="0.000046"/>
+</kw>
+<kw name="Open Browser" owner="SeleniumLibrary">
+<arg>${URL}</arg>
+<arg>firefox</arg>
+<arg>options=${options}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="NOT RUN" start="2026-03-03T22:23:28.238919" elapsed="0.000039"/>
+</kw>
+<status status="NOT RUN" start="2026-03-03T22:23:28.238428" elapsed="0.000592"/>
+</branch>
+<branch type="ELSE IF" condition="'${BROWSER}' == 'edge'">
+<kw name="Evaluate" owner="BuiltIn">
+<var>${options}</var>
+<arg>sys.modules['selenium.webdriver'].EdgeOptions()</arg>
+<arg>sys, selenium.webdriver</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="NOT RUN" start="2026-03-03T22:23:28.239200" elapsed="0.000035"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--ignore-certificate-errors</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="NOT RUN" start="2026-03-03T22:23:28.239352" elapsed="0.000033"/>
+</kw>
+<kw name="Open Browser" owner="SeleniumLibrary">
+<arg>${URL}</arg>
+<arg>edge</arg>
+<arg>options=${options}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="NOT RUN" start="2026-03-03T22:23:28.239503" elapsed="0.000030"/>
+</kw>
+<status status="NOT RUN" start="2026-03-03T22:23:28.239088" elapsed="0.000515"/>
+</branch>
+<status status="PASS" start="2026-03-03T22:23:22.845242" elapsed="5.394416"/>
+</if>
+<status status="PASS" start="2026-03-03T22:23:22.845012" elapsed="5.394741"/>
+</kw>
+<kw name="Set Selenium Speed" owner="SeleniumLibrary">
+<arg>${SELSPEED}</arg>
+<doc>Sets the delay that is waited after each Selenium command.</doc>
+<status status="PASS" start="2026-03-03T22:23:28.239870" elapsed="0.000349"/>
+</kw>
+<kw name="Handle Cookie Banner">
+<kw name="Get Environment Variable" owner="OperatingSystem">
+<msg time="2026-03-03T22:23:28.241130" level="INFO">${cookie_action} = Accept</msg>
+<var>${cookie_action}</var>
+<arg>COOKIES</arg>
+<arg>Accept</arg>
+<doc>Returns the value of an environment variable with the given name.</doc>
+<status status="PASS" start="2026-03-03T22:23:28.240866" elapsed="0.000292"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Element Should Be Visible" owner="SeleniumLibrary">
+<msg time="2026-03-03T22:23:28.380450" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-31.png"&gt;&lt;img src="selenium-screenshot-31.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-03-03T22:23:28.380608" level="FAIL">The element 'id:easycookieinfo' should be visible, but it is not.</msg>
+<arg>id:easycookieinfo</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<status status="FAIL" start="2026-03-03T22:23:28.241557" elapsed="0.139598">The element 'id:easycookieinfo' should be visible, but it is not.</status>
+</kw>
+<msg time="2026-03-03T22:23:28.381298" level="INFO">${banner_present} = False</msg>
+<var>${banner_present}</var>
+<arg>Element Should Be Visible</arg>
+<arg>id:easycookieinfo</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-03-03T22:23:28.241274" elapsed="0.140044"/>
+</kw>
+<if>
+<branch type="IF" condition="${banner_present}">
+<if>
+<branch type="IF" condition="'${cookie_action}' == 'Accept'">
+<kw name="Click Element" owner="SeleniumLibrary">
+<arg>xpath://span[@class='accept']//a</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-03-03T22:23:28.381597" elapsed="0.000030"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<arg>Cookie accepted</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" start="2026-03-03T22:23:28.381704" elapsed="0.000019"/>
+</kw>
+<status status="NOT RUN" start="2026-03-03T22:23:28.381489" elapsed="0.000266"/>
+</branch>
+<branch type="ELSE IF" condition="'${cookie_action}' == 'Decline'">
+<kw name="Click Element" owner="SeleniumLibrary">
+<arg>xpath://span[@class='decline']//a</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-03-03T22:23:28.381838" elapsed="0.000021"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<arg>Cookie declined</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" start="2026-03-03T22:23:28.381916" elapsed="0.000014"/>
+</kw>
+<status status="NOT RUN" start="2026-03-03T22:23:28.381781" elapsed="0.000168"/>
+</branch>
+<status status="NOT RUN" start="2026-03-03T22:23:28.381481" elapsed="0.000486"/>
+</if>
+<kw name="Sleep" owner="BuiltIn">
+<arg>1s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" start="2026-03-03T22:23:28.382019" elapsed="0.000015"/>
+</kw>
+<status status="NOT RUN" start="2026-03-03T22:23:28.381412" elapsed="0.000650"/>
+</branch>
+<status status="PASS" start="2026-03-03T22:23:28.381388" elapsed="0.000700"/>
+</if>
+<status status="PASS" start="2026-03-03T22:23:28.240550" elapsed="0.141578"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-03T22:23:28.382594" level="INFO">Typing text 'Vikram Singh' into text field 'id=name'.</msg>
+<arg>id=name</arg>
+<arg>${addr['name']}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-03T22:23:28.382194" elapsed="0.105824"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-03T22:23:28.488951" level="INFO">Typing text '77 Rohini Sector 7' into text field 'id=street'.</msg>
+<arg>id=street</arg>
+<arg>${addr['street']}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-03T22:23:28.488264" elapsed="0.113607"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-03T22:23:28.602805" level="INFO">Typing text 'Delhi' into text field 'id=city'.</msg>
+<arg>id=city</arg>
+<arg>${addr['city']}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-03T22:23:28.602122" elapsed="0.099120"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-03T22:23:28.702175" level="INFO">Typing text 'Delhi' into text field 'id=state'.</msg>
+<arg>id=state</arg>
+<arg>${addr['state']}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-03T22:23:28.701523" elapsed="0.070545"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-03T22:23:28.772739" level="INFO">Typing text '110085' into text field 'id=zip'.</msg>
+<arg>id=zip</arg>
+<arg>${addr['zip']}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-03T22:23:28.772268" elapsed="0.079856"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-03T22:23:28.853169" level="INFO">Typing text 'India' into text field 'id=country'.</msg>
+<arg>id=country</arg>
+<arg>${addr['country']}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-03T22:23:28.852435" elapsed="0.076083"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-03T22:23:28.929307" level="INFO">Typing text '9012345678' into text field 'id=phone'.</msg>
+<arg>id=phone</arg>
+<arg>${addr['phone']}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-03T22:23:28.928712" elapsed="0.104371"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-03-03T22:23:29.033445" level="INFO">Clicking button 'class:submit-btn'.</msg>
+<arg>class:submit-btn</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-03T22:23:29.033264" elapsed="0.112824"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-03-03T22:23:29.146298" elapsed="2.114553"/>
+</kw>
+<var name="${addr}">{'name': 'Vikram Singh', 'street': '77 Rohini Sector 7', 'city': 'Delhi', 'state': 'Delhi', 'zip': '110085', 'country': 'India', 'phone': '9012345678'}</var>
+<status status="PASS" start="2026-03-03T22:23:22.844740" elapsed="8.416355"/>
+</iter>
+<iter>
+<kw name="Open Browser With SSL">
+<if>
+<branch type="IF" condition="'${BROWSER}' == 'chrome'">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-03-03T22:23:31.262569" level="INFO">${options} = &lt;selenium.webdriver.chrome.options.Options object at 0x0000021010CAD040&gt;</msg>
+<var>${options}</var>
+<arg>sys.modules['selenium.webdriver'].ChromeOptions()</arg>
+<arg>sys, selenium.webdriver</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-03-03T22:23:31.262106" elapsed="0.000490"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--ignore-certificate-errors</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="PASS" start="2026-03-03T22:23:31.262683" elapsed="0.000168"/>
+</kw>
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-03-03T22:23:31.263081" level="INFO">Opening browser 'chrome' to base url 'https://54.161.107.30/index.php?option=com_sppagebuilder&amp;view=page&amp;id=199'.</msg>
+<arg>${URL}</arg>
+<arg>chrome</arg>
+<arg>options=${options}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-03-03T22:23:31.262937" elapsed="5.430943"/>
+</kw>
+<status status="PASS" start="2026-03-03T22:23:31.261812" elapsed="5.432202"/>
+</branch>
+<branch type="ELSE IF" condition="'${BROWSER}' == 'firefox'">
+<kw name="Evaluate" owner="BuiltIn">
+<var>${options}</var>
+<arg>sys.modules['selenium.webdriver'].FirefoxOptions()</arg>
+<arg>sys, selenium.webdriver</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="NOT RUN" start="2026-03-03T22:23:36.694283" elapsed="0.000043"/>
+</kw>
+<kw name="Open Browser" owner="SeleniumLibrary">
+<arg>${URL}</arg>
+<arg>firefox</arg>
+<arg>options=${options}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="NOT RUN" start="2026-03-03T22:23:36.694480" elapsed="0.000052"/>
+</kw>
+<status status="NOT RUN" start="2026-03-03T22:23:36.694081" elapsed="0.000511"/>
+</branch>
+<branch type="ELSE IF" condition="'${BROWSER}' == 'edge'">
+<kw name="Evaluate" owner="BuiltIn">
+<var>${options}</var>
+<arg>sys.modules['selenium.webdriver'].EdgeOptions()</arg>
+<arg>sys, selenium.webdriver</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="NOT RUN" start="2026-03-03T22:23:36.694725" elapsed="0.000033"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--ignore-certificate-errors</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="NOT RUN" start="2026-03-03T22:23:36.694869" elapsed="0.000032"/>
+</kw>
+<kw name="Open Browser" owner="SeleniumLibrary">
+<arg>${URL}</arg>
+<arg>edge</arg>
+<arg>options=${options}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="NOT RUN" start="2026-03-03T22:23:36.695016" elapsed="0.000026"/>
+</kw>
+<status status="NOT RUN" start="2026-03-03T22:23:36.694626" elapsed="0.000469"/>
+</branch>
+<status status="PASS" start="2026-03-03T22:23:31.261794" elapsed="5.433342"/>
+</if>
+<status status="PASS" start="2026-03-03T22:23:31.261614" elapsed="5.433601"/>
+</kw>
+<kw name="Set Selenium Speed" owner="SeleniumLibrary">
+<arg>${SELSPEED}</arg>
+<doc>Sets the delay that is waited after each Selenium command.</doc>
+<status status="PASS" start="2026-03-03T22:23:36.695320" elapsed="0.000381"/>
+</kw>
+<kw name="Handle Cookie Banner">
+<kw name="Get Environment Variable" owner="OperatingSystem">
+<msg time="2026-03-03T22:23:36.696426" level="INFO">${cookie_action} = Accept</msg>
+<var>${cookie_action}</var>
+<arg>COOKIES</arg>
+<arg>Accept</arg>
+<doc>Returns the value of an environment variable with the given name.</doc>
+<status status="PASS" start="2026-03-03T22:23:36.696251" elapsed="0.000217"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Element Should Be Visible" owner="SeleniumLibrary">
+<msg time="2026-03-03T22:23:36.822558" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-32.png"&gt;&lt;img src="selenium-screenshot-32.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-03-03T22:23:36.822727" level="FAIL">The element 'id:easycookieinfo' should be visible, but it is not.</msg>
+<arg>id:easycookieinfo</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<status status="FAIL" start="2026-03-03T22:23:36.696916" elapsed="0.126515">The element 'id:easycookieinfo' should be visible, but it is not.</status>
+</kw>
+<msg time="2026-03-03T22:23:36.823765" level="INFO">${banner_present} = False</msg>
+<var>${banner_present}</var>
+<arg>Element Should Be Visible</arg>
+<arg>id:easycookieinfo</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-03-03T22:23:36.696589" elapsed="0.127232"/>
+</kw>
+<if>
+<branch type="IF" condition="${banner_present}">
+<if>
+<branch type="IF" condition="'${cookie_action}' == 'Accept'">
+<kw name="Click Element" owner="SeleniumLibrary">
+<arg>xpath://span[@class='accept']//a</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-03-03T22:23:36.824388" elapsed="0.000030"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<arg>Cookie accepted</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" start="2026-03-03T22:23:36.824524" elapsed="0.000023"/>
+</kw>
+<status status="NOT RUN" start="2026-03-03T22:23:36.824227" elapsed="0.000768"/>
+</branch>
+<branch type="ELSE IF" condition="'${cookie_action}' == 'Decline'">
+<kw name="Click Element" owner="SeleniumLibrary">
+<arg>xpath://span[@class='decline']//a</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-03-03T22:23:36.825135" elapsed="0.000026"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<arg>Cookie declined</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" start="2026-03-03T22:23:36.825241" elapsed="0.000022"/>
+</kw>
+<status status="NOT RUN" start="2026-03-03T22:23:36.825043" elapsed="0.000254"/>
+</branch>
+<status status="NOT RUN" start="2026-03-03T22:23:36.824175" elapsed="0.001150"/>
+</if>
+<kw name="Sleep" owner="BuiltIn">
+<arg>1s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="NOT RUN" start="2026-03-03T22:23:36.825387" elapsed="0.000021"/>
+</kw>
+<status status="NOT RUN" start="2026-03-03T22:23:36.824014" elapsed="0.001423"/>
+</branch>
+<status status="PASS" start="2026-03-03T22:23:36.823968" elapsed="0.001494"/>
+</if>
+<status status="PASS" start="2026-03-03T22:23:36.696025" elapsed="0.129494"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-03T22:23:36.826176" level="INFO">Typing text 'Sneha Kapoor' into text field 'id=name'.</msg>
+<arg>id=name</arg>
+<arg>${addr['name']}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-03T22:23:36.825604" elapsed="0.115342"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-03T22:23:36.941955" level="INFO">Typing text '15 Bandra West' into text field 'id=street'.</msg>
+<arg>id=street</arg>
+<arg>${addr['street']}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-03T22:23:36.941212" elapsed="0.113208"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-03T22:23:37.055464" level="INFO">Typing text 'Mumbai' into text field 'id=city'.</msg>
+<arg>id=city</arg>
+<arg>${addr['city']}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-03T22:23:37.054793" elapsed="0.081539"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-03T22:23:37.137044" level="INFO">Typing text 'Maharashtra' into text field 'id=state'.</msg>
+<arg>id=state</arg>
+<arg>${addr['state']}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-03T22:23:37.136540" elapsed="0.096257"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-03T22:23:37.233581" level="INFO">Typing text '400050' into text field 'id=zip'.</msg>
+<arg>id=zip</arg>
+<arg>${addr['zip']}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-03T22:23:37.233027" elapsed="0.078177"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-03T22:23:37.312092" level="INFO">Typing text 'India' into text field 'id=country'.</msg>
+<arg>id=country</arg>
+<arg>${addr['country']}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-03T22:23:37.311463" elapsed="0.075817"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-03T22:23:37.388002" level="INFO">Typing text '8899776655' into text field 'id=phone'.</msg>
+<arg>id=phone</arg>
+<arg>${addr['phone']}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-03T22:23:37.387481" elapsed="0.088796"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-03-03T22:23:37.476622" level="INFO">Clicking button 'class:submit-btn'.</msg>
+<arg>class:submit-btn</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-03T22:23:37.476447" elapsed="0.131910"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-03-03T22:23:37.608572" elapsed="2.136622"/>
+</kw>
+<var name="${addr}">{'name': 'Sneha Kapoor', 'street': '15 Bandra West', 'city': 'Mumbai', 'state': 'Maharashtra', 'zip': '400050', 'country': 'India', 'phone': '8899776655'}</var>
+<status status="PASS" start="2026-03-03T22:23:31.261383" elapsed="8.483966"/>
+</iter>
+<var>${addr}</var>
+<value>@{JSON_DATA['addresses']}[2:]</value>
+<status status="PASS" start="2026-03-03T22:23:06.098546" elapsed="33.646933"/>
+</for>
+<doc>Iterate through the JSON data and submit the form for each address</doc>
+<status status="PASS" start="2026-03-03T22:23:06.098135" elapsed="33.647688"/>
+</test>
+<status status="PASS" start="2026-03-03T22:22:32.626390" elapsed="67.120149"/>
+</suite>
+<statistics>
+<total>
+<stat pass="2" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Fill-Form" id="s1" pass="2" fail="0" skip="0">Fill-Form</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

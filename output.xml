@@ -1,0 +1,438 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.4.1 (Python 3.13.7 on win32)" generated="2026-03-15T20:33:56.669188" rpa="false" schemaversion="5">
+<suite id="s1" name="Fill-Form" source="C:\Evon-test-form\Resources\Fill-Form.Robot">
+<test id="s1-t1" name="Fill form with data from CSV And JSON" line="12">
+<kw name="Open Browser With SSL">
+<if>
+<branch type="IF" condition="'${BROWSER}' == 'chrome'">
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-03-15T20:33:56.851090" level="INFO">${options} = &lt;selenium.webdriver.chrome.options.Options object at 0x000001FDD0F323C0&gt;</msg>
+<var>${options}</var>
+<arg>sys.modules['selenium.webdriver'].ChromeOptions()</arg>
+<arg>sys, selenium.webdriver</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-03-15T20:33:56.850722" elapsed="0.000398"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--ignore-certificate-errors</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="PASS" start="2026-03-15T20:33:56.851215" elapsed="0.000178"/>
+</kw>
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-03-15T20:33:56.851644" level="INFO">Opening browser 'chrome' to base url 'https://54.161.107.30/index.php?option=com_sppagebuilder&amp;view=page&amp;id=199'.</msg>
+<arg>${URL}</arg>
+<arg>chrome</arg>
+<arg>options=${options}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-03-15T20:33:56.851483" elapsed="4.803018"/>
+</kw>
+<status status="PASS" start="2026-03-15T20:33:56.850268" elapsed="4.804362"/>
+</branch>
+<branch type="ELSE IF" condition="'${BROWSER}' == 'firefox'">
+<kw name="Evaluate" owner="BuiltIn">
+<var>${options}</var>
+<arg>sys.modules['selenium.webdriver'].FirefoxOptions()</arg>
+<arg>sys, selenium.webdriver</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="NOT RUN" start="2026-03-15T20:34:01.654854" elapsed="0.000029"/>
+</kw>
+<kw name="Open Browser" owner="SeleniumLibrary">
+<arg>${URL}</arg>
+<arg>firefox</arg>
+<arg>options=${options}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="NOT RUN" start="2026-03-15T20:34:01.654998" elapsed="0.000024"/>
+</kw>
+<status status="NOT RUN" start="2026-03-15T20:34:01.654706" elapsed="0.000351"/>
+</branch>
+<branch type="ELSE IF" condition="'${BROWSER}' == 'edge'">
+<kw name="Evaluate" owner="BuiltIn">
+<var>${options}</var>
+<arg>sys.modules['selenium.webdriver'].EdgeOptions()</arg>
+<arg>sys, selenium.webdriver</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="NOT RUN" start="2026-03-15T20:34:01.655190" elapsed="0.000022"/>
+</kw>
+<kw name="Call Method" owner="BuiltIn">
+<arg>${options}</arg>
+<arg>add_argument</arg>
+<arg>--ignore-certificate-errors</arg>
+<doc>Calls the named method of the given object with the provided arguments.</doc>
+<status status="NOT RUN" start="2026-03-15T20:34:01.655284" elapsed="0.000019"/>
+</kw>
+<kw name="Open Browser" owner="SeleniumLibrary">
+<arg>${URL}</arg>
+<arg>edge</arg>
+<arg>options=${options}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="NOT RUN" start="2026-03-15T20:34:01.655384" elapsed="0.000018"/>
+</kw>
+<status status="NOT RUN" start="2026-03-15T20:34:01.655089" elapsed="0.000345"/>
+</branch>
+<status status="PASS" start="2026-03-15T20:33:56.850244" elapsed="4.805216"/>
+</if>
+<status status="PASS" start="2026-03-15T20:33:56.850036" elapsed="4.805487"/>
+</kw>
+<kw name="Set Selenium Speed" owner="SeleniumLibrary">
+<arg>${SELSPEED}</arg>
+<doc>Sets the delay that is waited after each Selenium command.</doc>
+<status status="PASS" start="2026-03-15T20:34:01.655755" elapsed="0.000319"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id=addFormBtn</arg>
+<arg>timeout=15s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-03-15T20:34:01.656327" elapsed="0.222402"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-03-15T20:34:01.879751" level="INFO">${n} = 1</msg>
+<var>${n}</var>
+<arg>1</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-03-15T20:34:01.879184" elapsed="0.000610"/>
+</kw>
+<for flavor="IN">
+<iter>
+<kw name="Scroll Element Into View" owner="SeleniumLibrary">
+<arg>id=addFormBtn</arg>
+<doc>Scrolls the element identified by ``locator`` into view.</doc>
+<status status="PASS" start="2026-03-15T20:34:01.880484" elapsed="0.483337"/>
+</kw>
+<kw name="Wait Until Element Is Enabled" owner="SeleniumLibrary">
+<arg>id=addFormBtn</arg>
+<arg>timeout=10s</arg>
+<doc>Waits until the element ``locator`` is enabled.</doc>
+<status status="PASS" start="2026-03-15T20:34:02.364078" elapsed="0.323850"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-03-15T20:34:02.688753" level="INFO">Executing JavaScript:
+document.getElementById('addFormBtn').click();
+Without any arguments.</msg>
+<arg>document.getElementById('addFormBtn').click();</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-03-15T20:34:02.688301" elapsed="0.113172"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-15T20:34:02.802689" level="INFO">Typing text 'Vikram Singh' into text field 'xpath=//div[@id='formContainer']/div[1]/input[1]'.</msg>
+<arg>xpath=//div[@id='formContainer']/div[${n}]/input[1]</arg>
+<arg>${row['name']}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-15T20:34:02.801867" elapsed="0.384550"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-15T20:34:03.187299" level="INFO">Typing text '77 Rohini Sector 7' into text field 'xpath=//div[@id='formContainer']/div[1]/input[2]'.</msg>
+<arg>xpath=//div[@id='formContainer']/div[${n}]/input[2]</arg>
+<arg>${row['street']}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-15T20:34:03.186657" elapsed="0.383334"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-15T20:34:03.570945" level="INFO">Typing text 'Delhi' into text field 'xpath=//div[@id='formContainer']/div[1]/input[3]'.</msg>
+<arg>xpath=//div[@id='formContainer']/div[${n}]/input[3]</arg>
+<arg>${row['city']}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-15T20:34:03.570242" elapsed="0.383053"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-15T20:34:03.954385" level="INFO">Typing text 'Delhi' into text field 'xpath=//div[@id='formContainer']/div[1]/input[4]'.</msg>
+<arg>xpath=//div[@id='formContainer']/div[${n}]/input[4]</arg>
+<arg>${row['state']}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-15T20:34:03.953634" elapsed="0.365731"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-15T20:34:04.320361" level="INFO">Typing text '110085' into text field 'xpath=//div[@id='formContainer']/div[1]/input[5]'.</msg>
+<arg>xpath=//div[@id='formContainer']/div[${n}]/input[5]</arg>
+<arg>${row['zip']}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-15T20:34:04.319678" elapsed="0.364979"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-15T20:34:04.685675" level="INFO">Typing text 'India' into text field 'xpath=//div[@id='formContainer']/div[1]/input[6]'.</msg>
+<arg>xpath=//div[@id='formContainer']/div[${n}]/input[6]</arg>
+<arg>${row['country']}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-15T20:34:04.684936" elapsed="0.367446"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-15T20:34:05.053499" level="INFO">Typing text '9012345678' into text field 'xpath=//div[@id='formContainer']/div[1]/input[7]'.</msg>
+<arg>xpath=//div[@id='formContainer']/div[${n}]/input[7]</arg>
+<arg>${row['phone']}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-15T20:34:05.052890" elapsed="0.369060"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-03-15T20:34:05.422692" level="INFO">${n} = 2</msg>
+<var>${n}</var>
+<arg>${n} + 1</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-03-15T20:34:05.422202" elapsed="0.000528"/>
+</kw>
+<var name="${row}">{'name': 'Vikram Singh', 'street': '77 Rohini Sector 7', 'city': 'Delhi', 'state': 'Delhi', 'zip': '110085', 'country': 'India', 'phone': '9012345678'}</var>
+<status status="PASS" start="2026-03-15T20:34:01.880396" elapsed="3.542389"/>
+</iter>
+<iter>
+<kw name="Scroll Element Into View" owner="SeleniumLibrary">
+<arg>id=addFormBtn</arg>
+<doc>Scrolls the element identified by ``locator`` into view.</doc>
+<status status="PASS" start="2026-03-15T20:34:05.423030" elapsed="0.475389"/>
+</kw>
+<kw name="Wait Until Element Is Enabled" owner="SeleniumLibrary">
+<arg>id=addFormBtn</arg>
+<arg>timeout=10s</arg>
+<doc>Waits until the element ``locator`` is enabled.</doc>
+<status status="PASS" start="2026-03-15T20:34:05.898812" elapsed="0.319902"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-03-15T20:34:06.219418" level="INFO">Executing JavaScript:
+document.getElementById('addFormBtn').click();
+Without any arguments.</msg>
+<arg>document.getElementById('addFormBtn').click();</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-03-15T20:34:06.218974" elapsed="0.108867"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-15T20:34:06.329039" level="INFO">Typing text 'Sneha Kapoor' into text field 'xpath=//div[@id='formContainer']/div[2]/input[1]'.</msg>
+<arg>xpath=//div[@id='formContainer']/div[${n}]/input[1]</arg>
+<arg>${row['name']}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-15T20:34:06.328199" elapsed="0.382133"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-15T20:34:06.711270" level="INFO">Typing text '15 Bandra West' into text field 'xpath=//div[@id='formContainer']/div[2]/input[2]'.</msg>
+<arg>xpath=//div[@id='formContainer']/div[${n}]/input[2]</arg>
+<arg>${row['street']}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-15T20:34:06.710590" elapsed="0.380465"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-15T20:34:07.092225" level="INFO">Typing text 'Mumbai' into text field 'xpath=//div[@id='formContainer']/div[2]/input[3]'.</msg>
+<arg>xpath=//div[@id='formContainer']/div[${n}]/input[3]</arg>
+<arg>${row['city']}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-15T20:34:07.091399" elapsed="0.368653"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-15T20:34:07.460923" level="INFO">Typing text 'Maharashtra' into text field 'xpath=//div[@id='formContainer']/div[2]/input[4]'.</msg>
+<arg>xpath=//div[@id='formContainer']/div[${n}]/input[4]</arg>
+<arg>${row['state']}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-15T20:34:07.460307" elapsed="0.370652"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-15T20:34:07.832252" level="INFO">Typing text '400050' into text field 'xpath=//div[@id='formContainer']/div[2]/input[5]'.</msg>
+<arg>xpath=//div[@id='formContainer']/div[${n}]/input[5]</arg>
+<arg>${row['zip']}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-15T20:34:07.831247" elapsed="0.389483"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-15T20:34:08.221804" level="INFO">Typing text 'India' into text field 'xpath=//div[@id='formContainer']/div[2]/input[6]'.</msg>
+<arg>xpath=//div[@id='formContainer']/div[${n}]/input[6]</arg>
+<arg>${row['country']}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-15T20:34:08.221126" elapsed="0.386333"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-15T20:34:08.608565" level="INFO">Typing text '8899776655' into text field 'xpath=//div[@id='formContainer']/div[2]/input[7]'.</msg>
+<arg>xpath=//div[@id='formContainer']/div[${n}]/input[7]</arg>
+<arg>${row['phone']}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-15T20:34:08.607802" elapsed="0.370841"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-03-15T20:34:08.979528" level="INFO">${n} = 3</msg>
+<var>${n}</var>
+<arg>${n} + 1</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-03-15T20:34:08.978930" elapsed="0.000636"/>
+</kw>
+<var name="${row}">{'name': 'Sneha Kapoor', 'street': '15 Bandra West', 'city': 'Mumbai', 'state': 'Maharashtra', 'zip': '400050', 'country': 'India', 'phone': '8899776655'}</var>
+<status status="PASS" start="2026-03-15T20:34:05.422957" elapsed="3.556669"/>
+</iter>
+<var>${row}</var>
+<value>@{CSV_DATA}[4:]</value>
+<status status="PASS" start="2026-03-15T20:34:01.880049" elapsed="7.099658"/>
+</for>
+<for flavor="IN">
+<iter>
+<kw name="Scroll Element Into View" owner="SeleniumLibrary">
+<arg>id=addFormBtn</arg>
+<doc>Scrolls the element identified by ``locator`` into view.</doc>
+<status status="PASS" start="2026-03-15T20:34:08.981912" elapsed="0.470874"/>
+</kw>
+<kw name="Wait Until Element Is Enabled" owner="SeleniumLibrary">
+<arg>id=addFormBtn</arg>
+<arg>timeout=10s</arg>
+<doc>Waits until the element ``locator`` is enabled.</doc>
+<status status="PASS" start="2026-03-15T20:34:09.453092" elapsed="0.318233"/>
+</kw>
+<kw name="Execute Javascript" owner="SeleniumLibrary">
+<msg time="2026-03-15T20:34:09.772047" level="INFO">Executing JavaScript:
+document.getElementById('addFormBtn').click();
+Without any arguments.</msg>
+<arg>document.getElementById('addFormBtn').click();</arg>
+<doc>Executes the given JavaScript code with possible arguments.</doc>
+<status status="PASS" start="2026-03-15T20:34:09.771582" elapsed="0.105831"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-15T20:34:09.878362" level="INFO">Typing text 'Sneha Kapoor' into text field 'xpath=//div[@id='formContainer']/div[3]/input[1]'.</msg>
+<arg>xpath=//div[@id='formContainer']/div[${n}]/input[1]</arg>
+<arg>${addr['name']}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-15T20:34:09.877671" elapsed="0.382794"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-15T20:34:10.261570" level="INFO">Typing text '15 Bandra West' into text field 'xpath=//div[@id='formContainer']/div[3]/input[2]'.</msg>
+<arg>xpath=//div[@id='formContainer']/div[${n}]/input[2]</arg>
+<arg>${addr['street']}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-15T20:34:10.260741" elapsed="0.382115"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-15T20:34:10.643597" level="INFO">Typing text 'Mumbai' into text field 'xpath=//div[@id='formContainer']/div[3]/input[3]'.</msg>
+<arg>xpath=//div[@id='formContainer']/div[${n}]/input[3]</arg>
+<arg>${addr['city']}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-15T20:34:10.643110" elapsed="0.371128"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-15T20:34:11.015353" level="INFO">Typing text 'Maharashtra' into text field 'xpath=//div[@id='formContainer']/div[3]/input[4]'.</msg>
+<arg>xpath=//div[@id='formContainer']/div[${n}]/input[4]</arg>
+<arg>${addr['state']}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-15T20:34:11.014676" elapsed="0.375574"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-15T20:34:11.391336" level="INFO">Typing text '400050' into text field 'xpath=//div[@id='formContainer']/div[3]/input[5]'.</msg>
+<arg>xpath=//div[@id='formContainer']/div[${n}]/input[5]</arg>
+<arg>${addr['zip']}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-15T20:34:11.390498" elapsed="0.366948"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-15T20:34:11.758252" level="INFO">Typing text 'India' into text field 'xpath=//div[@id='formContainer']/div[3]/input[6]'.</msg>
+<arg>xpath=//div[@id='formContainer']/div[${n}]/input[6]</arg>
+<arg>${addr['country']}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-15T20:34:11.757705" elapsed="0.365264"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-03-15T20:34:12.123878" level="INFO">Typing text '8899776655' into text field 'xpath=//div[@id='formContainer']/div[3]/input[7]'.</msg>
+<arg>xpath=//div[@id='formContainer']/div[${n}]/input[7]</arg>
+<arg>${addr['phone']}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-15T20:34:12.123222" elapsed="0.366946"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-03-15T20:34:12.490798" level="INFO">${n} = 4</msg>
+<var>${n}</var>
+<arg>${n} + 1</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-03-15T20:34:12.490407" elapsed="0.000415"/>
+</kw>
+<var name="${addr}">{'name': 'Sneha Kapoor', 'street': '15 Bandra West', 'city': 'Mumbai', 'state': 'Maharashtra', 'zip': '400050', 'country': 'India', 'phone': '8899776655'}</var>
+<status status="PASS" start="2026-03-15T20:34:08.981751" elapsed="3.509109"/>
+</iter>
+<var>${addr}</var>
+<value>@{JSON_DATA['addresses']}[5:]</value>
+<status status="PASS" start="2026-03-15T20:34:08.980104" elapsed="3.510798"/>
+</for>
+<kw name="Handle Cookie Banner">
+<kw name="Get Environment Variable" owner="OperatingSystem">
+<msg time="2026-03-15T20:34:12.491584" level="INFO">${cookie_action} = Accept</msg>
+<var>${cookie_action}</var>
+<arg>COOKIES</arg>
+<arg>Accept</arg>
+<doc>Returns the value of an environment variable with the given name.</doc>
+<status status="PASS" start="2026-03-15T20:34:12.491474" elapsed="0.000126"/>
+</kw>
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>id:easycookieinfo</arg>
+<arg>timeout=10s</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-03-15T20:34:12.491862" elapsed="0.213772"/>
+</kw>
+<msg time="2026-03-15T20:34:12.705887" level="INFO">${banner_present} = True</msg>
+<var>${banner_present}</var>
+<arg>Wait Until Element Is Visible</arg>
+<arg>id:easycookieinfo</arg>
+<arg>timeout=10s</arg>
+<doc>Runs the specified keyword and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-03-15T20:34:12.491675" elapsed="0.214241"/>
+</kw>
+<if>
+<branch type="IF" condition="${banner_present}">
+<if>
+<branch type="IF" condition="'${cookie_action}' == 'Accept'">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-03-15T20:34:12.706615" level="INFO">Clicking element 'xpath://span[@class='accept']//a'.</msg>
+<arg>xpath://span[@class='accept']//a</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-15T20:34:12.706418" elapsed="0.260708"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2026-03-15T20:34:12.967647" level="INFO">Cookie accepted</msg>
+<arg>Cookie accepted</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2026-03-15T20:34:12.967357" elapsed="0.000335"/>
+</kw>
+<status status="PASS" start="2026-03-15T20:34:12.706154" elapsed="0.261582"/>
+</branch>
+<branch type="ELSE IF" condition="'${cookie_action}' == 'Decline'">
+<kw name="Click Element" owner="SeleniumLibrary">
+<arg>xpath://span[@class='decline']//a</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-03-15T20:34:12.967887" elapsed="0.000022"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<arg>Cookie declined</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" start="2026-03-15T20:34:12.967979" elapsed="0.000020"/>
+</kw>
+<status status="NOT RUN" start="2026-03-15T20:34:12.967781" elapsed="0.000246"/>
+</branch>
+<status status="PASS" start="2026-03-15T20:34:12.706141" elapsed="0.261913"/>
+</if>
+<kw name="Sleep" owner="BuiltIn">
+<msg time="2026-03-15T20:34:13.968568" level="INFO">Slept 1 second.</msg>
+<arg>1s</arg>
+<doc>Pauses the test executed for the given time.</doc>
+<status status="PASS" start="2026-03-15T20:34:12.968118" elapsed="1.000765"/>
+</kw>
+<status status="PASS" start="2026-03-15T20:34:12.706038" elapsed="1.263025"/>
+</branch>
+<status status="PASS" start="2026-03-15T20:34:12.706004" elapsed="1.263152"/>
+</if>
+<status status="PASS" start="2026-03-15T20:34:12.491279" elapsed="1.478056"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-03-15T20:34:13.970743" level="INFO">Clicking element 'id=submitAllForms'.</msg>
+<arg>id=submitAllForms</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-03-15T20:34:13.969891" elapsed="0.249024"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-03-15T20:34:14.219366" elapsed="2.192764"/>
+</kw>
+<status status="PASS" start="2026-03-15T20:33:56.849404" elapsed="19.563316"/>
+</test>
+<status status="PASS" start="2026-03-15T20:33:56.670241" elapsed="19.743164"/>
+</suite>
+<statistics>
+<total>
+<stat pass="1" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Fill-Form" id="s1" pass="1" fail="0" skip="0">Fill-Form</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
